@@ -1,0 +1,6 @@
+.private/
+.env
+.env.*
+*.sqlite3*
+vendor/
+__pycache__/

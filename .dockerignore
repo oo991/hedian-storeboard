@@ -1,0 +1,6 @@
+.git
+.private
+.env*
+*.sqlite3*
+vendor
+__pycache__
