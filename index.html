@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1a2049">
+  <title>合店 · 门店经营看板</title><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap head"><a class="brand" href="#overview" aria-label="合店首页"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>合店<span class="roman">HEDIAN</span></a><nav aria-label="主导航"><a href="#overview">经营总览</a><a href="#orders">订单明细</a><a href="#reports">经营日报</a></nav><span id="source" class="source"></span></div></header>
+  <main class="wrap">
+    <div class="intro"><div><div class="eyebrow">门店工作台 <span>/</span> <span id="crumb">经营总览</span></div><h1 id="title">经营总览</h1><p id="subtitle"></p></div><button class="primary" id="mode">预览示例看板</button></div>
+    <div class="filters"><label>门店<select id="store"></select></label><label>平台<select id="channel"></select></label><label>日期<select id="range"><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="1">最近一天</option><option value="all">全部日期</option></select></label><small id="period"></small></div>
+    <section id="view"></section>
+    <footer><span>合店 · 门店经营工作台</span><span id="foot"></span></footer>
+  </main>
+  <div id="notice" role="status"></div>
+</body></html>
