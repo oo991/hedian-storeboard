@@ -8,6 +8,12 @@ const names={overview:"经营总览",orders:"订单明细",reports:"经营日报
 const subtitles={overview:"查看各门店的收款、订单与渠道表现。",orders:"按门店、平台和订单号核对每笔记录。",reports:"按订单日期汇总收款、退款与门店表现。"};
 let demo=false, page=1, query="", rows=[], live=[], links=[], shops=[], service="未连接同步服务";
 const sample=sampleOrders();
+const publicPreview=location.hostname.endsWith(".github.io");
+if(publicPreview){
+  demo=true;
+  rows=sample;
+  service="公开预览 · 真实门店需在私有服务中授权";
+}
 const platforms=[
   ["美团外卖","非接单应用","申请订单查询权限，绑定餐饮门店并订阅非接单消息。","https://developer.waimai.meituan.com/home/guide/46"],
   ["淘宝闪购","餐饮商家应用","从服务商平台核实自研应用资质、订单权限和授权门店。","https://open.shop.ele.me/"],
@@ -50,7 +56,7 @@ function render() {
   $("title").textContent=$("crumb").textContent=names[section];
   $("subtitle").textContent=subtitles[section];
   document.querySelectorAll("nav a").forEach(a=>{const active=a.hash==="#"+section;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  $("mode").textContent=demo?"返回门店工作台":"预览示例看板";
+  $("mode").textContent=demo?(publicPreview?"查看平台接入":"返回门店工作台"):"预览示例看板";
   $("source").textContent=demo?"演示数据":links.length?"门店数据":"待接入";
   $("foot").textContent=demo?"虚构订单 · 仅供预览":service;
   document.querySelector(".filters").hidden=!rows.length;
@@ -122,7 +128,7 @@ window.addEventListener("hashchange",()=>{page=1;render();});
 $("mode").onclick=()=>{demo=!demo;rows=demo?sample:live;page=1;query="";setupFilters();render();};
 async function refresh() {
   try {
-    if(location.protocol==="file:")return;
+    if(publicPreview || location.protocol==="file:")return;
     const response=await fetch("./api/dashboard",{cache:"no-store",signal:AbortSignal.timeout(8000)});
     if(!response.ok || !response.headers.get("content-type")?.includes("application/json")) throw Error();
     const snapshot=await response.json();
