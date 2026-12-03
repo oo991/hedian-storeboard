@@ -16,7 +16,7 @@
 
 ## GitHub 发布
 
-将本目录内容作为仓库根目录。已有的 GitHub Actions 工作流仅发布四个前端文件。仓库 Settings → Pages → Source 选 GitHub Actions 后，向 main 推送或手动运行 Publish dashboard preview 即可发布静态预览。
+main 分支保存完整源码。gh-pages 分支根目录仅发布 index.html、style.css、app.js、data.js 和 .nojekyll。更新预览时将这四个前端文件同步到 gh-pages，并在 Settings → Pages 中选择从该分支根目录发布。
 
 自动采集需要常驻服务。在支持持久卷和 HTTPS 的容器主机上从同一 GitHub 仓库构建 Dockerfile，挂载可由 dashboard 用户写入的持久卷到 /data。容器的 8080 端口通过 HTTPS 反向代理提供访问。正式使用时打开该服务域名，前端与私有 API 同源。GitHub Pages 预览独立于真实服务。
 
